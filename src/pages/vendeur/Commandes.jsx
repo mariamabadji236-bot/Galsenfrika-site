@@ -46,7 +46,7 @@ export default function Commandes() {
                 <Suivi rang={rang} />
                 <LignesCommande commande={choisie} vendeur />
                 {choisie.partagee && <p className="petit-texte">Cette commande contient aussi des articles d’autres boutiques.</p>}
-                <address><strong>{choisie.client.prenom} {choisie.client.nom}</strong><br /><a href={`tel:${choisie.client.telephone.replace(/\s/g, '')}`}>{choisie.client.telephone}</a><br />{choisie.livraison === 'retrait' ? 'Retrait sur place' : `${choisie.client.adresse}, ${choisie.client.ville}`}</address>
+                <address><strong>{choisie.client.prenom} {choisie.client.nom}</strong><br /><a href={`tel:${choisie.client.telephone.replace(/\s/g, '')}`}>{choisie.client.telephone}</a><br />{choisie.livraison === 'retrait' ? 'Retrait sur place' : `${choisie.client.adresse}, ${choisie.client.region}`}</address>
                 {suivant && <button type="button" className="bouton rouge plein" disabled={envoi} onClick={avancer}>{ETATS[rang].action}</button>}
               </section>
             )}

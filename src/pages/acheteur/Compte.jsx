@@ -96,7 +96,7 @@ export function Commande() {
               <h2>Suivi</h2>
               <ol className="suivi-vertical">{ETATS.map((e, i) => <li key={e.id} className={i <= rang ? 'fait' : ''} aria-current={i === rang ? 'step' : undefined}>{e.acheteur}</li>)}</ol>
               <h2>Livraison</h2>
-              <p>{modeLivraison(c)}<br />{c.client.prenom} {c.client.nom} · {c.client.telephone}{c.livraison !== 'retrait' && <><br />{c.client.adresse}, {c.client.ville}</>}</p>
+              <p>{modeLivraison(c)}<br />{c.client.prenom} {c.client.nom} · {c.client.telephone}{c.livraison !== 'retrait' && <><br />{c.client.adresse}, {c.client.region}</>}</p>
             </section>
             <section className="carte">
               <h2>Articles</h2>

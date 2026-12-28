@@ -54,24 +54,6 @@ export const REGIONS = [
   'Louga', 'Matam', 'Saint-Louis', 'Sédhiou', 'Tambacounda', 'Thiès', 'Ziguinchor',
 ];
 
-// Villes et grandes communes proposées pour chaque région.
-export const VILLES = {
-  Dakar: ['Dakar', 'Bargny', 'Diamniadio', 'Guédiawaye', 'Keur Massar', 'Malika', 'Mbao', 'Parcelles Assainies', 'Pikine', 'Rufisque', 'Sangalkam', 'Sébikotane', 'Thiaroye', 'Yeumbeul'],
-  Diourbel: ['Diourbel', 'Bambey', 'Mbacké', 'Touba'],
-  Fatick: ['Fatick', 'Diofior', 'Foundiougne', 'Gossas', 'Passy', 'Sokone'],
-  Kaffrine: ['Kaffrine', 'Birkelane', 'Koungheul', 'Malem Hodar', 'Nganda'],
-  Kaolack: ['Kaolack', 'Gandiaye', 'Guinguinéo', 'Kahone', 'Ndoffane', 'Nioro du Rip'],
-  'Kédougou': ['Kédougou', 'Salémata', 'Saraya'],
-  Kolda: ['Kolda', 'Dabo', 'Médina Yoro Foulah', 'Vélingara'],
-  Louga: ['Louga', 'Dahra', 'Kébémer', 'Linguère'],
-  Matam: ['Matam', 'Kanel', 'Ourossogui', 'Ranérou', 'Sémmé', 'Thilogne', 'Waoundé'],
-  'Saint-Louis': ['Saint-Louis', 'Dagana', 'Ndioum', 'Podor', 'Richard-Toll', 'Ross-Béthio'],
-  'Sédhiou': ['Sédhiou', 'Bounkiling', 'Goudomp', 'Marsassoum'],
-  Tambacounda: ['Tambacounda', 'Bakel', 'Diawara', 'Goudiry', 'Kidira', 'Koumpentoum'],
-  'Thiès': ['Thiès', 'Joal-Fadiouth', 'Khombole', 'Mbour', 'Mékhé', 'Pout', 'Saly', 'Tivaouane'],
-  Ziguinchor: ['Ziguinchor', 'Bignona', 'Oussouye', 'Thionck-Essyl'],
-};
-
 // Les étapes suivies par l'acheteur et le vendeur.
 export const ETATS = [
   { id: 'recue', nom: 'Reçue', acheteur: 'Commande confirmée', action: 'Marquer comme préparée' },
