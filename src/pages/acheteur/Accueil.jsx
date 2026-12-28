@@ -11,48 +11,55 @@ const VITRINE = ['chemise-blanche', 't-shirt-imprime', 'robe-midi-en-wax', 'sac'
 const FILTRES = [['tout', 'Tout'], ['t-shirts', 'T-shirts'], ['chemises', 'Chemises'], ['robes', 'Robes'], ['pantalons', 'Pantalons'], ['jupes', 'Jupes'], ['accessoires', 'Accessoires']];
 
 const PHRASE_VIDEO = 'Du coton au vêtement : fleur de coton, tissu, couture et ensemble confectionné';
-// La vidéo est verticale : sur grand écran, trois exemplaires côte à côte, chacun à un
-// moment différent, remplissent la section sans l'agrandir ni couper le sujet.
-const MOMENTS = [0, 4.4, 8.8];
-const ECRAN_LARGE = '(min-width: 901px)';
+// La vidéo est verticale : sur grand écran elle n'est visible qu'en partie. Ce tableau indique,
+// au fil du temps, à quelle hauteur de l'image se trouve le sujet [secondes, 0 = haut, 1 = bas].
+const CADRAGE = [[0, .52], [2.4, .45], [3, .38], [3.9, .38], [4.3, .58], [5.6, .58], [5.9, .46], [6.7, .46], [6.9, .52], [7.8, .52], [8, .46], [8.6, .46], [8.8, .74], [9.3, .46], [10, .28], [13.2, .28]];
+
+function sujetA(t) {
+  const i = CADRAGE.findIndex(([s]) => s >= t);
+  if (i <= 0) return CADRAGE.at(i)[1];
+  const [t0, y0] = CADRAGE[i - 1];
+  const [t1, y1] = CADRAGE[i];
+  return y0 + ((y1 - y0) * (t - t0)) / (t1 - t0);
+}
+
+// Place la partie visible de la vidéo sur le sujet, quelle que soit la taille de l'écran.
+function cadrer(v) {
+  if (!v.videoWidth) return;
+  const hauteur = Math.max(v.clientHeight, (v.clientWidth * v.videoHeight) / v.videoWidth);
+  const visible = v.clientHeight / hauteur;
+  const position = visible > .99 ? .5 : Math.min(1, Math.max(0, (sujetA(v.currentTime) - visible / 2) / (1 - visible)));
+  v.style.objectPosition = `50% ${(position * 100).toFixed(2)}%`;
+}
 
 function FondVideo() {
-  const videos = useRef([]);
+  const video = useRef(null);
   const [lecture, setLecture] = useState(false);
-  const [large, setLarge] = useState(() => window.matchMedia(ECRAN_LARGE).matches);
   useEffect(() => {
-    const ecran = window.matchMedia(ECRAN_LARGE);
-    const changer = () => setLarge(ecran.matches);
-    ecran.addEventListener('change', changer);
-    return () => ecran.removeEventListener('change', changer);
-  }, []);
-  const lire = () => videos.current.forEach((v) => v?.play().catch(() => {}));
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const v = video.current;
+    let image;
+    const suivre = () => { cadrer(v); image = requestAnimationFrame(suivre); };
+    suivre();
     // Si le navigateur bloque la lecture automatique, l'image et le bouton restent affichés.
-    lire();
-  }, [large]);
-  const basculer = () => (lecture ? videos.current.forEach((v) => v?.pause()) : lire());
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+    return () => cancelAnimationFrame(image);
+  }, []);
+  const basculer = () => (video.current.paused ? video.current.play().catch(() => {}) : video.current.pause());
   return (
     <>
-      <div className="heros-fond" role="img" aria-label={PHRASE_VIDEO}>
-        {(large ? MOMENTS : MOMENTS.slice(0, 1)).map((moment, i) => (
-          <video
-            key={moment}
-            ref={(v) => { videos.current[i] = v; }}
-            src={imageUrl('video/coton-galsenfrika.mp4')}
-            poster={i === 0 ? imageUrl('video/coton-galsenfrika.jpg') : undefined}
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            onLoadedMetadata={(e) => { e.currentTarget.currentTime = moment; }}
-            onPlay={i === 0 ? () => setLecture(true) : undefined}
-            onPause={i === 0 ? () => setLecture(false) : undefined}
-          />
-        ))}
-      </div>
+      <video
+        ref={video}
+        className="heros-fond"
+        src={imageUrl('video/coton-galsenfrika.mp4')}
+        poster={imageUrl('video/coton-galsenfrika.jpg')}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label={PHRASE_VIDEO}
+        onPlay={() => setLecture(true)}
+        onPause={() => setLecture(false)}
+      />
       <button type="button" className="heros-pause" onClick={basculer} aria-label={lecture ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           {lecture ? <path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /> : <path d="M8 5.5v13l11-6.5z" fill="currentColor" />}

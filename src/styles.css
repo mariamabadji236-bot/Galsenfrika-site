@@ -88,9 +88,8 @@ small { display: block; font-size: 14px; color: var(--texte); }
 
 /* Accueil */
 .heros { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(600px, 100svh, 900px); padding-top: 89px; background: #241815; color: #fff; }
-.heros-fond { position: absolute; z-index: -2; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.heros-fond video { width: calc(100% + 1px); height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
-.heros::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(24 14 12 / .9) 0%, rgb(24 14 12 / .76) 34%, rgb(24 14 12 / .3) 60%, rgb(24 14 12 / .06) 100%); }
+.heros-fond { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.heros::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(24 14 12 / .88) 0%, rgb(24 14 12 / .74) 34%, rgb(24 14 12 / .48) 48%, rgb(24 14 12 / .14) 68%, rgb(24 14 12 / .04) 100%); }
 /* voile en haut : garde la barre transparente lisible sur les images claires */
 .heros::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 180px; pointer-events: none; background: linear-gradient(180deg, rgb(24 14 12 / .72), rgb(24 14 12 / .42) 55%, transparent); }
 .heros-contenu { padding-block: 40px 56px; }
