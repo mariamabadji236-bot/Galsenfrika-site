@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { PageAchat, Recapitulatif } from '../../components/Achat';
 import Champ, { requis, verifier } from '../../components/Champ';
 import { useMagasin } from '../../context/Magasin';
-import { LIVRAISONS, REGIONS } from '../../data/references';
+import { LIVRAISONS, REGIONS, VILLES } from '../../data/references';
 import { fcfa, telephoneLisible, telephoneValide } from '../../services/outils';
 
 /** Renvoie l'étape à laquelle il faut revenir si une information manque. */
@@ -22,12 +22,14 @@ export function Informations() {
   const manque = useEtapeManquante();
   if (manque) return <Navigate to={manque} replace />;
   const v = achat.infos ?? acheteur ?? {};
+  const [region, setRegion] = useState(v.region ?? 'Dakar');
+  const villes = [{ id: '', nom: 'Choisissez votre ville' }, ...VILLES[region], 'Autre'];
   function envoyer(e) {
     e.preventDefault();
     const r = verifier(e.currentTarget, {
       prenom: requis('Indiquez votre prénom.'), nom: requis('Indiquez votre nom.'),
       telephone: (t) => (telephoneValide(t) ? null : 'Entrez un numéro sénégalais, par exemple 77 456 78 90.'),
-      adresse: requis('Indiquez votre adresse ou un repère.'), ville: requis('Indiquez votre ville.'),
+      adresse: requis('Indiquez votre adresse ou un repère.'), ville: requis('Choisissez votre ville.'),
     });
     setErreurs(r.erreurs);
     if (!r.ok) return;
@@ -44,8 +46,8 @@ export function Informations() {
         <Champ label="Téléphone" name="telephone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+221 77 000 00 00" defaultValue={v.telephone} erreur={erreurs.telephone} />
         <Champ label="Adresse" name="adresse" autoComplete="street-address" placeholder="Quartier, rue ou repère" defaultValue={v.adresse} erreur={erreurs.adresse} />
         <div className="duo-champs">
-          <Champ label="Région" name="region" options={REGIONS} defaultValue={v.region ?? 'Dakar'} />
-          <Champ label="Ville" name="ville" autoComplete="address-level2" defaultValue={v.ville} erreur={erreurs.ville} />
+          <Champ label="Région" name="region" options={REGIONS} value={region} onChange={(e) => setRegion(e.target.value)} />
+          <Champ key={region} label="Ville" name="ville" options={villes} defaultValue={villes.includes(v.ville) ? v.ville : ''} erreur={erreurs.ville} />
         </div>
         <button className="bouton rouge plein">Continuer</button>
       </form>
