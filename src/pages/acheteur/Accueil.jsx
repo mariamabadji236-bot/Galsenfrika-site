@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CarteProduit from '../../components/CarteProduit';
 import { Etat } from '../../components/Page';
@@ -8,18 +8,35 @@ import { imageUrl } from '../../services/outils';
 
 const VITRINE = ['chemise-blanche', 't-shirt-imprime', 'robe-midi-en-wax', 'sac'];
 const FILTRES = [['tout', 'Tout'], ['t-shirts', 'T-shirts'], ['chemises', 'Chemises'], ['robes', 'Robes'], ['pantalons', 'Pantalons'], ['jupes', 'Jupes'], ['accessoires', 'Accessoires']];
-const VUES = ['images/hero-coton.jpg', 'images/produits/tissu-en-coton-en-couleur.jpg', 'images/produits/tissu-a-rayures-colorees.jpg'];
 
 function Arche() {
-  const [vue, setVue] = useState(0);
+  const video = useRef(null);
+  const [lecture, setLecture] = useState(false);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const t = setInterval(() => setVue((v) => (v + 1) % VUES.length), 4500);
-    return () => clearInterval(t);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Si le navigateur bloque la lecture automatique, l'image et le bouton restent affichés.
+    video.current.play().catch(() => {});
   }, []);
+  const basculer = () => (video.current.paused ? video.current.play().catch(() => {}) : video.current.pause());
   return (
-    <div className="arche" aria-hidden="true">
-      {VUES.map((v, i) => <img key={v} src={imageUrl(v)} alt="" className={i === vue ? 'visible' : ''} />)}
+    <div className="arche">
+      <video
+        ref={video}
+        src={imageUrl('video/coton-galsenfrika.mp4')}
+        poster={imageUrl('video/coton-galsenfrika.jpg')}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label="Du coton au vêtement : fleur de coton, tissu, couture et ensemble confectionné"
+        onPlay={() => setLecture(true)}
+        onPause={() => setLecture(false)}
+      />
+      <button type="button" className="arche-bouton" onClick={basculer} aria-label={lecture ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          {lecture ? <path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /> : <path d="M8 5.5v13l11-6.5z" fill="currentColor" />}
+        </svg>
+      </button>
     </div>
   );
 }
