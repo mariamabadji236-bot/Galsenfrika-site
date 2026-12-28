@@ -10,7 +10,7 @@ import { Marques, Marque } from './pages/acheteur/Marques';
 import { APropos, Conditions, Contact, Introuvable, Menu } from './pages/acheteur/Infos';
 import { Commande, Compte, Connexion, Favoris } from './pages/acheteur/Compte';
 import Panier from './pages/commande/Panier';
-import { CommentCommander, Informations, Livraison } from './pages/commande/Etapes';
+import { Informations, Livraison } from './pages/commande/Etapes';
 import { Carte, ChoixPaiement, Echec, MobileMoney, OrangeMoney, Wave } from './pages/commande/Paiement';
 import { Merci, Recu } from './pages/commande/Fin';
 import { ConnexionVendeur, CreerBoutique, Demande, Vendre } from './pages/vendeur/Inscription';
@@ -53,7 +53,7 @@ export default function App() {
           <Route path="compte/commandes/:numero" element={<Commande />} />
           <Route path="panier" element={<Panier />} />
           <Route path="commande">
-            <Route index element={<CommentCommander />} />
+            <Route index element={<Navigate to="/commande/informations" replace />} />
             <Route path="informations" element={<Informations />} />
             <Route path="livraison" element={<Livraison />} />
             <Route path="paiement" element={<ChoixPaiement />} />

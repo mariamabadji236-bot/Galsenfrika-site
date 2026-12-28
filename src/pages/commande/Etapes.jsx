@@ -1,13 +1,10 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { PageAchat, Recapitulatif } from '../../components/Achat';
 import Champ, { requis, verifier } from '../../components/Champ';
-import Page from '../../components/Page';
 import { useMagasin } from '../../context/Magasin';
 import { LIVRAISONS, REGIONS } from '../../data/references';
-import { api } from '../../services/api';
 import { fcfa, telephoneLisible, telephoneValide } from '../../services/outils';
-import { FormulaireConnexion } from '../acheteur/Compte';
 
 /** Renvoie l'étape à laquelle il faut revenir si une information manque. */
 export function useEtapeManquante(besoinInfos) {
@@ -16,21 +13,6 @@ export function useEtapeManquante(besoinInfos) {
   if (!lignes.length) return '/panier';
   if (besoinInfos && !achat.infos) return '/commande/informations';
   return null;
-}
-
-export function CommentCommander() {
-  const { setAcheteur } = useMagasin();
-  const aller = useNavigate();
-  const manque = useEtapeManquante();
-  if (manque) return <Navigate to={manque} replace />;
-  return (
-    <Page retour="/panier" texteRetour="Retour au panier" titreCourt="Commande" titre="Comment voulez-vous commander ?" intro="Un compte permet de suivre vos commandes. Vous pouvez aussi commander sans compte.">
-      <div className="deux-colonnes egales">
-        <section className="carte formulaire"><h2>J’ai déjà un compte</h2><FormulaireConnexion connecter={async (t, m) => { setAcheteur(await api.connecterAcheteur(t, m)); aller('/commande/informations'); }} /></section>
-        <section className="carte formulaire invite"><h2>Commander en invité</h2><p>Aucun compte requis. Vous indiquez seulement vos coordonnées pour la livraison.</p><Link to="/commande/informations" className="bouton contour plein">Commander en invité</Link></section>
-      </div>
-    </Page>
-  );
 }
 
 export function Informations() {

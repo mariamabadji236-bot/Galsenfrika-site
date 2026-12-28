@@ -7,7 +7,7 @@ import { useMagasin } from '../../context/Magasin';
 import { fcfa, photoLigne } from '../../services/outils';
 
 export default function Panier() {
-  const { lignes, chargement, erreur, changerQuantite, supprimer, acheteur } = useMagasin();
+  const { lignes, chargement, erreur, changerQuantite, supprimer } = useMagasin();
   const aller = useNavigate();
   if (!lignes.length) {
     return (
@@ -21,7 +21,7 @@ export default function Panier() {
   const indisponible = lignes.some((l) => !l.produit.enStock);
   return (
     <PageAchat etape={0} retour="/catalogue" texteRetour="Continuer mes achats" titre="Mon panier" recap={(
-      <Recapitulatif><button type="button" className="bouton rouge plein" disabled={indisponible} onClick={() => aller(acheteur ? '/commande/informations' : '/commande')}>Valider la commande</button></Recapitulatif>
+      <Recapitulatif><button type="button" className="bouton rouge plein" disabled={indisponible} onClick={() => aller('/commande/informations')}>Valider la commande</button></Recapitulatif>
     )}>
       <div className="carte panier">
         {lignes.map((l) => (
