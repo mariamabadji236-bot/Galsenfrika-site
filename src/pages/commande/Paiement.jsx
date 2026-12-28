@@ -45,7 +45,7 @@ export function ChoixPaiement() {
     <Link to={vers} className="carte option"><span className="carre"><Icone nom={icone} /></span><span><strong>{nom}</strong><small>{detail}</small></span><Icone nom="droite" /></Link>
   );
   return (
-    <PageAchat etape={3} retour="/commande/livraison" texteRetour="Retour à la livraison" titre="Comment voulez-vous payer ?" recap={<Recapitulatif avecLivraison />}>
+    <PageAchat etape={3} retour="/commande/livraison" texteRetour="Retour à la livraison" titre="Comment voulez-vous payer ?">
       <div className="options-liste">
         <Choix vers="/commande/paiement/mobile" icone="telephone" nom="Mobile money" detail="Wave ou Orange Money" />
         <Choix vers="/commande/paiement/carte" icone="carte" nom="Carte bancaire" detail="Visa, Mastercard" />
