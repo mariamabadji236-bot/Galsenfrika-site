@@ -1,12 +1,13 @@
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useMagasin } from '../context/Magasin';
 import Icone from './Icone';
 import Annonce from './Annonce';
 
-export function Logo() {
+export function Logo({ clair }) {
   return (
     <Link to="/" className="logo" aria-label="GALSENFRIKA, accueil">
-      <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="GALSENFRIKA" width="118" height="43" />
+      <img src={`${import.meta.env.BASE_URL}images/${clair ? 'logo-clair' : 'logo'}.png`} alt="GALSENFRIKA" width="118" height="43" />
     </Link>
   );
 }
@@ -22,10 +23,19 @@ export function BoutonPanier() {
 
 function EnTete({ accueil, grand }) {
   const { vendeur } = useMagasin();
+  // Sur l'accueil, la barre est transparente par-dessus la vidéo tant qu'on est tout en haut.
+  const [enHaut, setEnHaut] = useState(() => window.scrollY < 10);
+  useEffect(() => {
+    const suivre = () => setEnHaut(window.scrollY < 10);
+    suivre();
+    window.addEventListener('scroll', suivre, { passive: true });
+    return () => window.removeEventListener('scroll', suivre);
+  }, [accueil]);
+  const transparente = accueil && enHaut;
   return (
-    <header className={`en-tete ${accueil ? 'en-tete-accueil' : ''} ${grand ? '' : 'en-tete-interieur'}`}>
+    <header className={`en-tete ${accueil ? 'en-tete-accueil' : ''} ${grand ? '' : 'en-tete-interieur'} ${transparente ? 'en-tete-transparent' : ''}`}>
       <div className={accueil ? 'large-accueil' : 'large'}>
-        <Logo />
+        <Logo clair={transparente} />
         <nav className="navigation" aria-label="Navigation principale">
           <NavLink to="/" end>Accueil</NavLink>
           <NavLink to="/catalogue">Catalogue</NavLink>
