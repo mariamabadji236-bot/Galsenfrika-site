@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { NoteDemo, PageAchat, Recapitulatif } from '../../components/Achat';
+import { NoteDemo, PageAchat } from '../../components/Achat';
 import Champ, { requis, verifier } from '../../components/Champ';
 import Icone from '../../components/Icone';
 import Page, { Bilan, Etat } from '../../components/Page';
@@ -68,10 +68,8 @@ export function MobileMoney() {
     if (r.ok) payer(moyen, telephoneLisible(r.valeurs.telephone));
   }
   return (
-    <PageAchat etape={3} retour="/commande/paiement" texteRetour="Changer de moyen de paiement" titre="Payer par mobile money" recap={(
-      <Recapitulatif avecLivraison><button form="mobile" className="bouton rouge plein" disabled={envoi}>{envoi ? 'Un instant…' : `Payer ${fcfa(sousTotal + livraison.prix)}`}</button></Recapitulatif>
-    )}>
-      <form id="mobile" className="options-liste" onSubmit={envoyer} noValidate>
+    <PageAchat etape={3} retour="/commande/paiement" texteRetour="Changer de moyen de paiement" titre="Payer par mobile money">
+      <form className="options-liste" onSubmit={envoyer} noValidate>
         {[['wave', 'Wave'], ['orange-money', 'Orange Money']].map(([id, nom]) => (
           <label key={id} className={`carte option ${id}`}><input type="radio" name="moyen" checked={moyen === id} onChange={() => setMoyen(id)} /><LogoPaiement moyen={id} /><span><strong>{nom}</strong><small>Vous validez sur votre téléphone</small></span></label>
         ))}
@@ -80,6 +78,7 @@ export function MobileMoney() {
           {erreur && <p className="erreur" role="alert">{erreur}</p>}
           <NoteDemo>Démonstration : aucun argent n’est débité.</NoteDemo>
         </div>
+        <button className="bouton rouge plein" disabled={envoi}>{envoi ? 'Un instant…' : `Payer ${fcfa(sousTotal + livraison.prix)}`}</button>
       </form>
     </PageAchat>
   );
@@ -119,10 +118,8 @@ export function Carte() {
   const formater = (e) => { e.target.value = chiffres(e.target.value).slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 '); };
   const formaterDate = (e) => { const n = chiffres(e.target.value).slice(0, 4); e.target.value = n.length > 2 ? `${n.slice(0, 2)}/${n.slice(2)}` : n; };
   return (
-    <PageAchat etape={3} retour="/commande/paiement" texteRetour="Changer de moyen de paiement" titre="Payer par carte bancaire" recap={(
-      <Recapitulatif avecLivraison><button form="carte" className="bouton rouge plein" disabled={envoi}>{envoi ? 'Un instant…' : `Payer ${fcfa(sousTotal + livraison.prix)}`}</button></Recapitulatif>
-    )}>
-      <form id="carte" className="carte formulaire" onSubmit={envoyer} noValidate autoComplete="off">
+    <PageAchat etape={3} retour="/commande/paiement" texteRetour="Changer de moyen de paiement" titre="Payer par carte bancaire">
+      <form className="carte formulaire" onSubmit={envoyer} noValidate autoComplete="off">
         {MODE_DEMO ? (
           <>
             <NoteDemo>Démonstration : n’entrez pas votre vraie carte. Utilisez le numéro de test 4242 4242 4242 4242.</NoteDemo>
@@ -135,6 +132,7 @@ export function Carte() {
           </>
         ) : <p>Vous allez être dirigé vers la page sécurisée de notre partenaire de paiement pour saisir votre carte.</p>}
         {erreur && <p className="erreur" role="alert">{erreur}</p>}
+        <button className="bouton rouge plein" disabled={envoi}>{envoi ? 'Un instant…' : `Payer ${fcfa(sousTotal + livraison.prix)}`}</button>
       </form>
     </PageAchat>
   );
