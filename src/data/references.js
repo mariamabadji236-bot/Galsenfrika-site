@@ -39,7 +39,6 @@ export const COULEURS = {
 
 export const LIVRAISONS = [
   { id: 'domicile', nom: 'Livraison à domicile', detail: 'Chez vous en 2 à 4 jours', prix: 2000 },
-  { id: 'rapide', nom: 'Livraison rapide', detail: 'Chez vous en 24 h, à Dakar', prix: 4000 },
   { id: 'retrait', nom: 'Retrait sur place', detail: 'Vous venez chercher votre commande', prix: 0 },
 ];
 

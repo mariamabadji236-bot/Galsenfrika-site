@@ -55,15 +55,13 @@ export function Livraison() {
   const aller = useNavigate();
   const manque = useEtapeManquante(true);
   if (manque) return <Navigate to={manque} replace />;
-  // La livraison en 24 h n'existe qu'à Dakar.
-  const possible = (l) => l.id !== 'rapide' || achat.infos?.region === 'Dakar';
-  const choisie = possible({ id: achat.livraison }) ? achat.livraison : 'domicile';
+  const choisie = LIVRAISONS.some((l) => l.id === achat.livraison) ? achat.livraison : 'domicile';
   return (
     <PageAchat etape={2} retour="/commande/informations" texteRetour="Retour aux informations" titre="Comment voulez-vous recevoir votre commande ?">
       <div className="options-liste" role="radiogroup" aria-label="Mode de livraison">
         {LIVRAISONS.map((l) => (
-          <label key={l.id} className={`carte option ${possible(l) ? '' : 'bloquee'}`}>
-            <input type="radio" name="livraison" checked={choisie === l.id} disabled={!possible(l)} onChange={() => majAchat({ livraison: l.id })} />
+          <label key={l.id} className="carte option">
+            <input type="radio" name="livraison" checked={choisie === l.id} onChange={() => majAchat({ livraison: l.id })} />
             <span><strong>{l.nom}</strong><small>{l.detail}</small></span>
             <b>{l.prix ? fcfa(l.prix) : 'Gratuit'}</b>
           </label>
