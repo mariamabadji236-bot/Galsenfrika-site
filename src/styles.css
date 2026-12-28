@@ -1,6 +1,6 @@
 /* Couleurs, polices et formes relevées dans les maquettes GALSENFRIKA. */
 :root {
-  --fond: #fdfcfb; --blanc: #fff; --encre: #231917; --texte: #5f5250; --doux: #857674;
+  --fond: #f3f0ed; --blanc: #fff; --encre: #231917; --texte: #5f5250; --doux: #857674;
   --rouge: #8e1a16; --rouge-fonce: #731310; --orange: #f58e3a;
   --peche: #fff0e1; --peche-texte: #7a3d12; --sable: #f8f3ef; --rose: #f4ebe6; --rose-vif: #f9dfde;
   --vert: #e0f6ea; --vert-texte: #0f4a2c; --trait: #ebe2de; --trait-fort: #d9ccc7;
@@ -99,11 +99,11 @@ small { display: block; font-size: 14px; color: var(--texte); }
 .heros h1 { font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.025em; text-shadow: 0 2px 18px rgb(0 0 0 / .35); } .heros h1 em { display: block; color: #ffc48f; }
 .heros p { max-width: 460px; margin: 28px 0 36px; font-size: 18px; line-height: 1.6; color: rgb(255 255 255 / .92); text-shadow: 0 1px 10px rgb(0 0 0 / .45); }
 .heros .bouton.contour { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .8); color: #fff; } .heros .bouton.contour:hover { background: #fff; color: var(--encre); }
-.bandeau { overflow: hidden; }
-.defile { display: flex; overflow: hidden; border-bottom: 1px solid var(--trait-fort); padding: 72px 0 48px; }
+.bandeau { background: var(--encre); box-shadow: 0 0 0 100vmax var(--encre); clip-path: inset(0 -100vmax); }
+.defile { display: flex; overflow: hidden; padding: 34px 0; }
 .defile ul { display: flex; flex: none; animation: defile 38s linear infinite; }
-.defile li { display: flex; align-items: center; font: 700 30px/1.2 var(--serif); color: #8d7f7c; white-space: nowrap; }
-.defile li:nth-child(even) { color: var(--rouge); font-style: italic; }
+.defile li { display: flex; align-items: center; font: 700 30px/1.2 var(--serif); color: #fff; white-space: nowrap; }
+.defile li:nth-child(even) { color: #ffc48f; font-style: italic; }
 .defile li::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin: 6px 44px 0; }
 .defile:hover ul { animation-play-state: paused; }
 @keyframes defile { to { transform: translateX(-100%); } }
@@ -183,7 +183,7 @@ small { display: block; font-size: 14px; color: var(--texte); }
 .initiales.grandes { width: 96px; height: 96px; border-radius: 18px; background: var(--rouge); color: #fff; font-size: 36px; }
 .presentation { display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: center; padding: 32px; } .presentation h1 { font-size: 36px; margin-bottom: 8px; } .presentation p { color: var(--texte); } .presentation-texte, .puces { grid-column: 1 / -1; }
 .puces { display: flex; flex-wrap: wrap; gap: 8px; } .puces li { background: var(--sable); border-radius: 99px; padding: 6px 18px; font-size: 14px; font-weight: 600; }
-.recherche { display: flex; align-items: center; gap: 12px; background: #f5f0ea; border-radius: 14px; padding: 0 18px; color: var(--texte); border: 1px solid transparent; } .recherche:focus-within { border-color: var(--rouge); } .recherche input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; outline: none; } .recherche-marques { max-width: 432px; margin-bottom: 24px; }
+.recherche { display: flex; align-items: center; gap: 12px; background: var(--blanc); border-radius: 14px; padding: 0 18px; color: var(--texte); border: 1px solid var(--trait); } .recherche:focus-within { border-color: var(--rouge); } .recherche input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; outline: none; } .recherche-marques { max-width: 432px; margin-bottom: 24px; }
 
 /* Catalogue */
 .catalogue { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
@@ -278,7 +278,7 @@ input[type='range']::-webkit-slider-thumb { appearance: none; width: 22px; heigh
   .barre-mobile { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 10px 16px; background: rgb(253 252 251 / .96); border-bottom: 1px solid var(--trait); } .barre-titre { flex: 1; min-width: 0; font: 700 20px/1.1 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .page { padding-block: 24px 48px; } .titre-page { font-size: 32px; } .intro { font-size: 16px; margin-top: 10px; }
   .heros h1 { font-size: clamp(38px, 11.5vw, 60px); padding-top: 0; } .heros p { margin: 16px 0 24px; font-size: 16.5px; } .heros .boutons { gap: 10px; } .heros .bouton { flex: 1; } .boutons .bouton { padding-inline: 8px; font-size: 14.5px; white-space: nowrap; }  .heros { align-items: flex-end; min-height: clamp(600px, 100svh, 860px); padding-top: 73px; } .heros-contenu { padding-block: 24px 32px; } .heros::after { background: linear-gradient(0deg, rgb(24 14 12 / .94) 0%, rgb(24 14 12 / .82) 40%, rgb(24 14 12 / .3) 64%, rgb(24 14 12 / .05) 100%); } .heros-pause { top: 85px; right: 14px; bottom: auto; }
-  .defile { padding: 40px 0 28px; } .defile li { font-size: 24px; } .defile li::after { margin-inline: 24px; } .selection { padding-block: 44px; } .selection h2 { font-size: 32px; } .selection > p { margin: 12px auto 22px; font-size: 16px; }
+  .defile { padding: 24px 0; } .defile li { font-size: 24px; } .defile li::after { margin-inline: 24px; } .selection { padding-block: 44px; } .selection h2 { font-size: 32px; } .selection > p { margin: 12px auto 22px; font-size: 16px; }
   .filtres-accueil, .pastilles { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .filtres-accueil { margin-bottom: 24px; } .filtres-accueil > * { flex: none; } .pastilles a { min-height: 44px; }
   .bouton.centre { width: 100%; margin-top: 28px; }
   .grille-3, .grille-4, .grille-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .prix { font-size: 15px; } .etiquette { font-size: 11.5px; padding: 3px 9px; }
