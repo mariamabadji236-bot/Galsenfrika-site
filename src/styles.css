@@ -121,13 +121,12 @@ small { display: block; font-size: 14px; color: var(--texte); }
 .etiquette { position: absolute; top: 9px; left: 9px; padding: 3px 10px; font-size: 12.5px; pointer-events: none; }
 .favori { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--rouge); }
 .favori::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: rgb(255 255 255 / .95); box-shadow: 0 1px 5px rgb(35 25 23 / .1); } .favori svg { position: relative; }
-.carte-produit .favori { top: 8px; right: 8px; width: 50px; height: 50px; }
+.carte-produit .favori { top: 6px; right: 6px; } .carte-produit .favori::before { inset: 4px; }
 .favori .coeur { overflow: visible; }
 .liquide { fill: currentColor; transform: translate(0, 21px); transition: transform .45s ease-in; }
 .favori[aria-pressed='true'] .liquide { transform: translate(12px, 5px); transition: transform .9s cubic-bezier(.4, .1, .3, 1); }
 .favori.clique[aria-pressed='true'] .coeur { animation: coeur-plein .45s .8s ease-out; }
 @keyframes coeur-plein { 40% { transform: scale(1.22); } }
-@container (max-width: 250px) { .carte-produit .favori { width: 46px; height: 46px; } .carte-produit .coeur { width: 25px; height: 25px; } }
 .corps-carte { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; }
 .tete-carte { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; line-height: 1.3; }
 .atelier { color: var(--rouge); text-transform: uppercase; letter-spacing: .03em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

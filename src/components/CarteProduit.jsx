@@ -17,7 +17,7 @@ export function BoutonFavori({ produit, className = 'favori' }) {
   const masque = useId();
   return (
     <button type="button" className={`${className} ${clique ? 'clique' : ''}`} aria-pressed={actif} aria-label={`${actif ? 'Retirer' : 'Ajouter'} ${produit.nom} ${actif ? 'des' : 'aux'} favoris`} onClick={() => { setClique(true); basculerFavori(produit.id); }}>
-      <svg className="coeur" viewBox="3 4 18 18" width="28" height="28" aria-hidden="true">
+      <svg className="coeur" viewBox="3 4 18 18" width="20" height="20" aria-hidden="true">
         <clipPath id={masque}><path d={COEUR} /></clipPath>
         <g clipPath={`url(#${masque})`}>
           <path className="liquide" d="M-12 0q3-1.6 6 0t6 0t6 0t6 0t6 0t6 0t6 0V22H-12Z" />
