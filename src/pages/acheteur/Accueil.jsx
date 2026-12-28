@@ -10,35 +10,55 @@ import { imageUrl } from '../../services/outils';
 const VITRINE = ['chemise-blanche', 't-shirt-imprime', 'robe-midi-en-wax', 'sac'];
 const FILTRES = [['tout', 'Tout'], ['t-shirts', 'T-shirts'], ['chemises', 'Chemises'], ['robes', 'Robes'], ['pantalons', 'Pantalons'], ['jupes', 'Jupes'], ['accessoires', 'Accessoires']];
 
-function Arche() {
-  const video = useRef(null);
+const PHRASE_VIDEO = 'Du coton au vêtement : fleur de coton, tissu, couture et ensemble confectionné';
+// La vidéo est verticale : sur grand écran, trois exemplaires côte à côte, chacun à un
+// moment différent, remplissent la section sans l'agrandir ni couper le sujet.
+const MOMENTS = [0, 4.4, 8.8];
+const ECRAN_LARGE = '(min-width: 901px)';
+
+function FondVideo() {
+  const videos = useRef([]);
   const [lecture, setLecture] = useState(false);
+  const [large, setLarge] = useState(() => window.matchMedia(ECRAN_LARGE).matches);
+  useEffect(() => {
+    const ecran = window.matchMedia(ECRAN_LARGE);
+    const changer = () => setLarge(ecran.matches);
+    ecran.addEventListener('change', changer);
+    return () => ecran.removeEventListener('change', changer);
+  }, []);
+  const lire = () => videos.current.forEach((v) => v?.play().catch(() => {}));
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Si le navigateur bloque la lecture automatique, l'image et le bouton restent affichés.
-    video.current.play().catch(() => {});
-  }, []);
-  const basculer = () => (video.current.paused ? video.current.play().catch(() => {}) : video.current.pause());
+    lire();
+  }, [large]);
+  const basculer = () => (lecture ? videos.current.forEach((v) => v?.pause()) : lire());
   return (
-    <div className="arche">
-      <video
-        ref={video}
-        src={imageUrl('video/coton-galsenfrika.mp4')}
-        poster={imageUrl('video/coton-galsenfrika.jpg')}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-label="Du coton au vêtement : fleur de coton, tissu, couture et ensemble confectionné"
-        onPlay={() => setLecture(true)}
-        onPause={() => setLecture(false)}
-      />
-      <button type="button" className="arche-bouton" onClick={basculer} aria-label={lecture ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}>
+    <>
+      <div className="heros-fond" role="img" aria-label={PHRASE_VIDEO}>
+        {(large ? MOMENTS : MOMENTS.slice(0, 1)).map((moment, i) => (
+          <video
+            key={moment}
+            ref={(v) => { videos.current[i] = v; }}
+            src={imageUrl('video/coton-galsenfrika.mp4')}
+            poster={i === 0 ? imageUrl('video/coton-galsenfrika.jpg') : undefined}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onLoadedMetadata={(e) => { e.currentTarget.currentTime = moment; }}
+            onPlay={i === 0 ? () => setLecture(true) : undefined}
+            onPause={i === 0 ? () => setLecture(false) : undefined}
+          />
+        ))}
+      </div>
+      <button type="button" className="heros-pause" onClick={basculer} aria-label={lecture ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           {lecture ? <path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /> : <path d="M8 5.5v13l11-6.5z" fill="currentColor" />}
         </svg>
       </button>
-    </div>
+    </>
   );
 }
 
@@ -55,17 +75,14 @@ export default function Accueil() {
   return (
     <>
       <section className="heros">
-        <div className="trame" aria-hidden="true" />
-        <div className="large-accueil heros-grille">
-          <div>
-            <h1>Le textile local, <em>près de chez vous</em></h1>
-            <p>Découvrez des créations confectionnées par des marques et ateliers locaux, avec des prix transparents et des informations détaillées.</p>
-            <div className="boutons">
-              <Link to="/catalogue" className="bouton rouge"><span>Découvrir <span className="seulement-ordi-texte">le catalogue</span><span className="seulement-mobile-texte">nos produits</span></span></Link>
-              <Link to="/vendre" className="bouton contour">Devenir vendeur</Link>
-            </div>
+        <FondVideo />
+        <div className="large-accueil heros-contenu">
+          <h1>Le textile local, <em>près de chez vous</em></h1>
+          <p>Découvrez des créations confectionnées par des marques et ateliers locaux, avec des prix transparents et des informations détaillées.</p>
+          <div className="boutons">
+            <Link to="/catalogue" className="bouton rouge"><span>Découvrir <span className="seulement-ordi-texte">le catalogue</span><span className="seulement-mobile-texte">nos produits</span></span></Link>
+            <Link to="/vendre" className="bouton contour">Devenir vendeur</Link>
           </div>
-          <Arche />
         </div>
       </section>
 
