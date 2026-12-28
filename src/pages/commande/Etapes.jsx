@@ -35,8 +35,8 @@ export function Informations() {
     aller('/commande/livraison');
   }
   return (
-    <PageAchat etape={1} retour="/panier" texteRetour="Retour au panier" titre="Vos informations" recap={<Recapitulatif><button form="infos" className="bouton rouge plein">Continuer</button></Recapitulatif>}>
-      <form id="infos" className="carte formulaire" onSubmit={envoyer} noValidate>
+    <PageAchat etape={1} retour="/panier" texteRetour="Retour au panier" titre="Vos informations">
+      <form className="carte formulaire" onSubmit={envoyer} noValidate>
         <div className="duo-champs">
           <Champ label="Prénom" name="prenom" autoComplete="given-name" defaultValue={v.prenom} erreur={erreurs.prenom} />
           <Champ label="Nom" name="nom" autoComplete="family-name" defaultValue={v.nom} erreur={erreurs.nom} />
@@ -47,6 +47,7 @@ export function Informations() {
           <Champ label="Région" name="region" options={REGIONS} defaultValue={v.region ?? 'Dakar'} />
           <Champ label="Ville" name="ville" autoComplete="address-level2" defaultValue={v.ville} erreur={erreurs.ville} />
         </div>
+        <button className="bouton rouge plein">Continuer</button>
       </form>
     </PageAchat>
   );

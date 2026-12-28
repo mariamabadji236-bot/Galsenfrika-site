@@ -45,7 +45,7 @@ export function PageAchat({ etape, retour, texteRetour, titre, recap, children }
     <Page retour={retour} texteRetour={texteRetour} titreCourt="Commande" className="page-achat">
       <Etapes active={etape} />
       <h1 className="titre-page">{titre}</h1>
-      <div className="achat">
+      <div className={recap ? 'achat' : 'achat sans-recap'}>
         <div className="achat-contenu">{children}</div>
         {recap}
       </div>
