@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { PageAchat, Recapitulatif } from '../../components/Achat';
+import { PageAchat } from '../../components/Achat';
 import Champ, { requis, verifier } from '../../components/Champ';
 import { useMagasin } from '../../context/Magasin';
 import { LIVRAISONS, REGIONS } from '../../data/references';
@@ -59,9 +59,7 @@ export function Livraison() {
   const possible = (l) => l.id !== 'rapide' || achat.infos?.region === 'Dakar';
   const choisie = possible({ id: achat.livraison }) ? achat.livraison : 'domicile';
   return (
-    <PageAchat etape={2} retour="/commande/informations" texteRetour="Retour aux informations" titre="Comment voulez-vous recevoir votre commande ?" recap={(
-      <Recapitulatif avecLivraison><button type="button" className="bouton rouge plein" onClick={() => { majAchat({ livraison: choisie }); aller('/commande/paiement'); }}>Continuer vers le paiement</button></Recapitulatif>
-    )}>
+    <PageAchat etape={2} retour="/commande/informations" texteRetour="Retour aux informations" titre="Comment voulez-vous recevoir votre commande ?">
       <div className="options-liste" role="radiogroup" aria-label="Mode de livraison">
         {LIVRAISONS.map((l) => (
           <label key={l.id} className={`carte option ${possible(l) ? '' : 'bloquee'}`}>
@@ -71,6 +69,7 @@ export function Livraison() {
           </label>
         ))}
       </div>
+      <button type="button" className="bouton rouge plein" style={{ marginTop: 20 }} onClick={() => { majAchat({ livraison: choisie }); aller('/commande/paiement'); }}>Continuer vers le paiement</button>
     </PageAchat>
   );
 }
