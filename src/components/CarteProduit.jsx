@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMagasin } from '../context/Magasin';
 import { apparait, volerVersPanier } from '../services/animations';
@@ -6,12 +6,24 @@ import { fcfa } from '../services/outils';
 import Icone from './Icone';
 import Photo from './Photo';
 
+const COEUR = 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z';
+
+/** Cœur qui se remplit de bas en haut, comme un verre : une vague monte à l'intérieur du contour. */
 export function BoutonFavori({ produit, className = 'favori' }) {
   const { favoris, basculerFavori } = useMagasin();
   const actif = favoris.includes(produit.id);
+  // Le petit rebond ne joue qu'après un clic, pas à l'affichage d'un favori déjà enregistré.
+  const [clique, setClique] = useState(false);
+  const masque = useId();
   return (
-    <button type="button" className={className} aria-pressed={actif} aria-label={`${actif ? 'Retirer' : 'Ajouter'} ${produit.nom} ${actif ? 'des' : 'aux'} favoris`} onClick={() => basculerFavori(produit.id)}>
-      <Icone nom="coeur" taille={18} plein={actif} />
+    <button type="button" className={`${className} ${clique ? 'clique' : ''}`} aria-pressed={actif} aria-label={`${actif ? 'Retirer' : 'Ajouter'} ${produit.nom} ${actif ? 'des' : 'aux'} favoris`} onClick={() => { setClique(true); basculerFavori(produit.id); }}>
+      <svg className="coeur" viewBox="3 4 18 18" width="28" height="28" aria-hidden="true">
+        <clipPath id={masque}><path d={COEUR} /></clipPath>
+        <g clipPath={`url(#${masque})`}>
+          <path className="liquide" d="M-12 0q3-1.6 6 0t6 0t6 0t6 0t6 0t6 0t6 0V22H-12Z" />
+        </g>
+        <path d={COEUR} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
     </button>
   );
 }
