@@ -13,9 +13,9 @@ export function Logo() {
 export function BoutonPanier() {
   const { nbArticles } = useMagasin();
   return (
-    <Link to="/panier" className="bouton-icone" aria-label={`Panier, ${nbArticles} article${nbArticles > 1 ? 's' : ''}`}>
+    <Link to="/panier" className="bouton-icone" data-panier aria-label={`Panier, ${nbArticles} article${nbArticles > 1 ? 's' : ''}`}>
       <Icone nom="panier" />
-      {nbArticles > 0 && <span className="compteur">{nbArticles}</span>}
+      {nbArticles > 0 && <span key={nbArticles} className="compteur">{nbArticles}</span>}
     </Link>
   );
 }

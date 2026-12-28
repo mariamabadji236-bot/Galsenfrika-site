@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CarteProduit, { BoutonFavori } from '../../components/CarteProduit';
 import Fenetre from '../../components/Fenetre';
@@ -7,6 +7,7 @@ import Page, { Etat } from '../../components/Page';
 import Photo from '../../components/Photo';
 import { useMagasin, useDonnees } from '../../context/Magasin';
 import { COULEURS, MESURES, TAILLES } from '../../data/references';
+import { volerVersPanier } from '../../services/animations';
 import { api } from '../../services/api';
 import { fcfa } from '../../services/outils';
 
@@ -29,12 +30,17 @@ function Fiche({ produit }) {
   const [taille, setTaille] = useState(tailles.includes('M') ? 'M' : tailles[0] ?? null);
   const [couleur, setCouleur] = useState(couleurs[0] ?? null);
   const [fenetre, setFenetre] = useState(null); // guide, indisponible ou ajoute
+  const cadre = useRef(null);
+  const minuterie = useRef(null);
+  useEffect(() => () => clearTimeout(minuterie.current), []);
   const fermer = () => setFenetre(null);
   const image = photosCouleurs?.[couleur] ?? photos[photo];
   const ligne = lignes.find((l) => l.cle === [produit.id, taille, couleur].join('|'));
   function mettreAuPanier() {
     ajouter(produit, { taille, couleur });
-    if (window.matchMedia('(max-width: 900px)').matches) { annoncer(null); setFenetre('ajoute'); }
+    volerVersPanier(cadre.current?.querySelector('.photo'));
+    // Sur mobile, la fenêtre s'ouvre une fois la photo arrivée dans le panier.
+    if (window.matchMedia('(max-width: 900px)').matches) { annoncer(null); clearTimeout(minuterie.current); minuterie.current = setTimeout(() => setFenetre('ajoute'), 850); }
   }
   useEffect(() => { document.title = `${nom} – GALSENFRIKA`; return () => { document.title = 'GALSENFRIKA – Le textile local, près de chez vous'; }; }, [nom]);
 
@@ -43,8 +49,8 @@ function Fiche({ produit }) {
     <>
       <div className="fiche">
         <div className="fiche-photos">
-          <div className="fiche-grande">
-            <Photo src={image} alt={couleur ? `${nom}, ${couleur.toLowerCase()}` : nom} className={photosCouleurs && image !== produit.image ? 'haut' : ''} prioritaire />
+          <div className="fiche-grande" ref={cadre}>
+            <Photo key={image} src={image} alt={couleur ? `${nom}, ${couleur.toLowerCase()}` : nom} className={`pivote ${photosCouleurs && image !== produit.image ? 'haut' : ''}`} prioritaire />
             <BoutonFavori produit={produit} />
           </div>
           {photosCouleurs ? (

@@ -5,6 +5,7 @@ import Page, { Etat } from '../../components/Page';
 import Photo, { photoProduit } from '../../components/Photo';
 import { useMagasin } from '../../context/Magasin';
 import { CATEGORIES } from '../../data/references';
+import { apparait } from '../../services/animations';
 import { pluriel } from '../../services/outils';
 import { PastillesCategories } from './Catalogue';
 import { Introuvable } from './Infos';
@@ -14,7 +15,7 @@ export function Categories() {
     <Page retour="/catalogue" texteRetour="Retour au catalogue" titreCourt="Catégories" titre="Choisir une catégorie" intro="Cliquez sur une catégorie pour voir ses produits.">
       <div className="grille-categories">
         {CATEGORIES.map((c) => (
-          <Link key={c.id} to={`/categories/${c.id}`} className="carte carte-categorie">
+          <Link key={c.id} ref={apparait} to={`/categories/${c.id}`} className="carte carte-categorie">
             <div className="duo">{c.photos.map((p) => <Photo key={p} src={photoProduit(p)} />)}</div>
             <div className="carte-ligne"><div><strong>{c.id === 'robes' ? 'Robes et tenues' : c.titre}</strong><small>Voir les produits</small></div><Icone nom="droite" /></div>
           </Link>

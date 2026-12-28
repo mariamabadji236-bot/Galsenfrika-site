@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import CarteProduit from '../../components/CarteProduit';
 import { Etat } from '../../components/Page';
 import { useMagasin, useDonnees } from '../../context/Magasin';
+import { apparait } from '../../services/animations';
 import { api } from '../../services/api';
 import { imageUrl } from '../../services/outils';
 
@@ -79,13 +80,13 @@ export default function Accueil() {
       </section>
 
       <section className="large-accueil selection">
-        <h2>Produits <em>mis en avant</em></h2>
-        <p>Des pièces confectionnées par des ateliers locaux, à prix transparents.</p>
+        <h2 ref={apparait}>Produits <em>mis en avant</em></h2>
+        <p ref={apparait}>Des pièces confectionnées par des ateliers locaux, à prix transparents.</p>
         <div className="filtres-accueil" role="group" aria-label="Filtrer par catégorie">
           {FILTRES.map(([id, nom]) => <button key={id} type="button" className="pastille-filtre" aria-pressed={filtre === id} onClick={() => setFiltre(id)}>{nom}</button>)}
         </div>
         <Etat chargement={chargement} erreur={erreur}>
-          <div className="grille-4">{choix.map((p) => <CarteProduit key={p.id} produit={p} />)}</div>
+          <div key={filtre} className="grille-4">{choix.map((p) => <CarteProduit key={p.id} produit={p} />)}</div>
         </Etat>
         <Link to="/catalogue" className="bouton contour centre">Voir tout le catalogue</Link>
       </section>

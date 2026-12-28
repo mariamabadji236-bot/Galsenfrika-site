@@ -6,8 +6,10 @@ import Icone from '../../components/Icone';
 import Page, { Bilan, Etat } from '../../components/Page';
 import { useMagasin, useDonnees } from '../../context/Magasin';
 import { api, MODE_DEMO } from '../../services/api';
-import { fcfa, masquer, telephoneLisible, telephoneValide } from '../../services/outils';
+import { fcfa, imageUrl, masquer, telephoneLisible, telephoneValide } from '../../services/outils';
 import { useEtapeManquante } from './Etapes';
+
+const LogoPaiement = ({ moyen, alt = '' }) => <img className="logo-paiement" src={imageUrl(`images/${moyen}.png`)} alt={alt} width="52" height="52" />;
 
 /** Crée la commande (une seule fois) puis lance le paiement. */
 function usePayer() {
@@ -71,7 +73,7 @@ export function MobileMoney() {
     )}>
       <form id="mobile" className="options-liste" onSubmit={envoyer} noValidate>
         {[['wave', 'Wave'], ['orange-money', 'Orange Money']].map(([id, nom]) => (
-          <label key={id} className={`carte option ${id}`}><input type="radio" name="moyen" checked={moyen === id} onChange={() => setMoyen(id)} /><span><strong>{nom}</strong><small>Vous validez sur votre téléphone</small></span></label>
+          <label key={id} className={`carte option ${id}`}><input type="radio" name="moyen" checked={moyen === id} onChange={() => setMoyen(id)} /><LogoPaiement moyen={id} /><span><strong>{nom}</strong><small>Vous validez sur votre téléphone</small></span></label>
         ))}
         <div className="carte formulaire">
           <Champ label={`Numéro ${moyen === 'wave' ? 'Wave' : 'Orange Money'}`} name="telephone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={(achat.infos ?? acheteur)?.telephone} erreur={erreurs.telephone} />
@@ -190,6 +192,7 @@ export function Wave() {
     <PagePaiement>
       {(c) => (
         <section className="carte ecran-paiement wave">
+          <LogoPaiement moyen="wave" alt="Wave" />
           <h1>Confirmez sur votre téléphone</h1>
           <p className="attente-wave"><span className="rond-attente" /> En attente de votre confirmation</p>
           <Details commande={c} />
@@ -211,6 +214,7 @@ export function OrangeMoney() {
     <PagePaiement>
       {(c) => (
         <form className="carte ecran-paiement orange" onSubmit={(e) => { e.preventDefault(); if (code.length === 4) confirmer({ code }); }}>
+          <LogoPaiement moyen="orange-money" alt="Orange Money" />
           <h1>Saisissez votre code de paiement</h1>
           <p>Composez #144# sur votre téléphone pour obtenir un code à 4 chiffres.</p>
           <label className="code"><span className="sr">Code de paiement à 4 chiffres</span>

@@ -5,6 +5,7 @@ import Icone from '../../components/Icone';
 import Page, { Etat } from '../../components/Page';
 import Photo, { photoProduit } from '../../components/Photo';
 import { useMagasin, useDonnees } from '../../context/Magasin';
+import { apparait } from '../../services/animations';
 import { api } from '../../services/api';
 import { sansAccent } from '../../services/outils';
 
@@ -18,7 +19,7 @@ export function Marques() {
       <Etat chargement={chargement} erreur={erreur}>
         <div className="grille-marques">
           {liste.map((b) => (
-            <Link key={b.id} to={`/marques/${b.id}`} className="carte carte-marque">
+            <Link key={b.id} ref={apparait} to={`/marques/${b.id}`} className="carte carte-marque">
               {b.photos?.length > 0 && <div className="trio">{b.photos.slice(0, 3).map((p) => <Photo key={p} src={photoProduit(p)} />)}</div>}
               <div className="carte-ligne"><span className="initiales">{b.initiales}</span><div><strong>{b.nom}</strong><small>{b.ville} · {b.specialite}</small></div><Icone nom="droite" /></div>
             </Link>
