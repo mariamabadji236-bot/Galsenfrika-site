@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Champ, { requis, verifier } from '../../components/Champ';
+import DiagrammeVentes from '../../components/DiagrammeVentes';
 import { Etat } from '../../components/Page';
 import { useDonnees, useMagasin } from '../../context/Magasin';
 import { api } from '../../services/api';
@@ -8,8 +9,6 @@ import PageVendeur from './PageVendeur';
 
 export function Ventes() {
   const { donnees: v, chargement, erreur } = useDonnees(() => api.ventes());
-  const max = Math.max(1, ...(v?.mois.map((m) => m.montant) ?? []));
-  const nomMois = (d, style) => new Date(d).toLocaleDateString('fr-FR', { month: style });
   return (
     <PageVendeur titre="Mes ventes" titreCourt="Ventes">
       <Etat chargement={chargement} erreur={erreur}>
@@ -20,17 +19,7 @@ export function Ventes() {
               <div className="carte"><span>Commandes livrées</span><strong>{v.livrees}</strong></div>
               <div className="carte"><span>Article le plus vendu</span><strong>{v.meilleur ?? '—'}</strong></div>
             </div>
-            <section className="carte"><h2>Ventes par mois</h2>
-              <ol className="barres">
-                {v.mois.map((m, i) => (
-                  <li key={m.mois} tabIndex={0} aria-label={`${nomMois(m.mois, 'long')} : ${fcfa(m.montant)}`}>
-                    <span className="valeur">{fcfa(m.montant)}</span>
-                    <i style={{ height: `calc((100% - 60px) * ${Math.max(0.01, m.montant / max)})` }} className={i === 11 ? 'actuel' : ''} />
-                    <b>{nomMois(m.mois, 'narrow')}</b>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <DiagrammeVentes mois={v.mois} />
           </>
         )}
       </Etat>

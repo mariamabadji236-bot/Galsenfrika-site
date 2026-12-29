@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import DiagrammeVentes from '../../components/DiagrammeVentes';
 import { Etat } from '../../components/Page';
 import Photo from '../../components/Photo';
 import { useDonnees, useMagasin } from '../../context/Magasin';
@@ -21,6 +22,7 @@ export default function Tableau() {
           <div className="carte"><span>Ventes du mois</span><strong>{fcfa(ventes?.duMois ?? 0)}</strong></div>
           <div className="carte seulement-mobile"><span>Vues de la boutique</span><strong>{ventes?.vues ?? 0}</strong></div>
         </div>
+        {ventes && <DiagrammeVentes mois={ventes.mois} />}
         <div className="vendeur-deux">
           <section className="carte"><h2>Commandes à préparer</h2>
             {aPreparer.slice(0, 3).map((c) => <LigneCommande key={c.numero} commande={c} />)}
